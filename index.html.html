@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Diyanshi Pati | E-Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --dark: #1a1410;
+    --accent: #c8622a;
+    --accent2: #e8a87c;
+    --muted: #6b5f54;
+    --card-bg: #faf7f2;
+    --border: #e0d8cc;
+    --highlight: #f0e6d3;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(245,240,232,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--accent); letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.88rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 4rem; gap: 4rem;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: 'DP';
+    position: absolute; right: -2rem; top: 50%; transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 28vw; font-weight: 900; color: rgba(200,98,42,0.06);
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent); color: #fff;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 0.3rem 0.9rem;
+    border-radius: 2px; margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.05; font-weight: 900;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--accent); font-style: italic; }
+  .hero-sub {
+    margin-top: 1.4rem;
+    font-size: 1.05rem; color: var(--muted); line-height: 1.7;
+    max-width: 440px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .hero-btns {
+    margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    padding: 0.85rem 2rem; border-radius: 4px;
+    text-decoration: none; font-weight: 600; font-size: 0.92rem;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #b05520; transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid var(--dark); color: var(--dark);
+    padding: 0.85rem 2rem; border-radius: 4px;
+    text-decoration: none; font-weight: 600; font-size: 0.92rem;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { background: var(--dark); color: var(--cream); transform: translateY(-2px); }
+
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+  .avatar-ring {
+    width: 340px; height: 340px; border-radius: 50%;
+    border: 3px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .avatar-ring::before {
+    content: '';
+    position: absolute; inset: -14px; border-radius: 50%;
+    border: 1px dashed var(--accent2);
+    animation: spin 18s linear infinite;
+  }
+  .avatar-inner {
+    width: 300px; height: 300px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem; font-weight: 900; color: #fff;
+    letter-spacing: -4px;
+    text-shadow: 2px 4px 20px rgba(0,0,0,0.2);
+  }
+  .badge {
+    position: absolute; bottom: 10px; right: -10px;
+    background: var(--dark); color: var(--cream);
+    padding: 0.6rem 1.2rem; border-radius: 30px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--accent);
+    letter-spacing: 0.18em; text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+  .divider {
+    width: 56px; height: 3px; background: var(--accent);
+    margin: 1rem 0 3rem;
+    border-radius: 2px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--dark); color: var(--cream);
+  }
+  #about .section-label { color: var(--accent2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-text p {
+    font-size: 1.05rem; line-height: 1.85; color: rgba(245,240,232,0.82);
+    margin-bottom: 1.2rem;
+  }
+  .about-text p strong { color: var(--accent2); }
+  .stats-row {
+    display: flex; gap: 2.5rem; margin-top: 2.5rem; flex-wrap: wrap;
+  }
+  .stat { border-left: 2px solid var(--accent); padding-left: 1rem; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900; color: var(--accent2);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem; color: rgba(245,240,232,0.55);
+    text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.2rem;
+  }
+  .skills-block { }
+  .skills-title {
+    font-size: 0.8rem; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--accent2); margin-bottom: 1.2rem;
+  }
+  .skill-pill-wrap { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .skill-pill {
+    background: rgba(245,240,232,0.08);
+    border: 1px solid rgba(245,240,232,0.18);
+    color: var(--cream); padding: 0.45rem 1rem;
+    border-radius: 20px; font-size: 0.84rem; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .skill-pill:hover { background: var(--accent); border-color: var(--accent); }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--cream); }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem;
+  }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+  .project-card:hover::before { opacity: 1; }
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 900; color: rgba(200,98,42,0.1);
+    line-height: 1; margin-bottom: 0.8rem;
+  }
+  .project-icon {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: var(--highlight); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.2rem;
+  }
+  .project-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; margin-bottom: 0.7rem;
+  }
+  .project-card p {
+    font-size: 0.9rem; line-height: 1.65; color: var(--muted); margin-bottom: 1.2rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-tag {
+    font-size: 0.72rem; font-weight: 600;
+    background: var(--highlight); color: var(--accent);
+    padding: 0.25rem 0.7rem; border-radius: 3px;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--highlight); }
+  .exp-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2.5rem;
+    display: grid; grid-template-columns: auto 1fr; gap: 2rem;
+    align-items: start; max-width: 860px;
+  }
+  .exp-dot {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+  }
+  .exp-company {
+    font-size: 0.95rem; color: var(--accent); font-weight: 600; margin-top: 0.2rem;
+  }
+  .exp-meta {
+    display: flex; gap: 1.5rem; margin-top: 0.6rem; flex-wrap: wrap;
+  }
+  .exp-meta span {
+    font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 0.3rem;
+  }
+  .exp-desc {
+    margin-top: 1rem; font-size: 0.93rem;
+    line-height: 1.75; color: var(--muted);
+  }
+  .exp-desc li { margin-bottom: 0.4rem; list-style: none; padding-left: 1.2rem; position: relative; }
+  .exp-desc li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--cream); }
+  .ach-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .ach-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.8rem;
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .ach-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+  .ach-icon {
+    width: 50px; height: 50px; flex-shrink: 0; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+  }
+  .ach-icon.gold { background: #fef3cd; }
+  .ach-icon.silver { background: #e8e8e8; }
+  .ach-icon.sport { background: #d4edda; }
+  .ach-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem;
+  }
+  .ach-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.5; }
+  .ach-year {
+    margin-top: 0.5rem;
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--accent);
+    background: var(--highlight); padding: 0.2rem 0.6rem; border-radius: 3px;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--dark); color: var(--cream);
+    text-align: center;
+  }
+  #contact .section-label { color: var(--accent2); }
+  #contact .section-title { color: var(--cream); margin-bottom: 1rem; }
+  .contact-sub {
+    font-size: 1rem; color: rgba(245,240,232,0.6); margin-bottom: 3rem;
+  }
+  .contact-links {
+    display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: rgba(245,240,232,0.08); border: 1px solid rgba(245,240,232,0.18);
+    color: var(--cream); padding: 0.9rem 1.8rem; border-radius: 8px;
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { background: var(--accent); border-color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 2rem;
+    background: #0f0d0a; color: rgba(245,240,232,0.35);
+    font-size: 0.8rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; text-align: center; }
+    .hero-sub { max-width: 100%; }
+    .hero-btns { justify-content: center; }
+    .hero-visual { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .ach-grid { grid-template-columns: 1fr; }
+    .exp-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Diyanshi Pati</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-tag">B.Tech Student · Web Developer · SQL Enthusiast</div>
+    <h1>Hi, I'm <em>Diyanshi</em><br>Pati.</h1>
+    <p class="hero-sub">A passionate 3rd-year B.Tech student at Manav Rachna University, Faridabad — building meaningful web experiences and solving complex SQL problems.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-ring">
+      <div class="avatar-inner">DP</div>
+      <div class="badge">📍 Faridabad, Haryana</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">// About Me</div>
+      <h2 class="section-title" style="color:var(--cream)">Driven by curiosity,<br><em style="color:var(--accent2);font-style:italic;">built to create.</em></h2>
+      <p>I'm <strong>Diyanshi Pati</strong>, a 3rd-year B.Tech student at <strong>Manav Rachna University, Faridabad</strong>. I have a strong passion for <strong>web development</strong> — crafting clean, functional, and user-friendly digital experiences from scratch.</p>
+      <p>Alongside frontend work, I love diving deep into <strong>SQL problems</strong> — optimising queries, designing schemas, and making data tell compelling stories. I believe in learning by building.</p>
+      <p>Beyond tech, I'm an active sports player — competing and winning at the inter-college level in volleyball and basketball!</p>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-num">3rd</div>
+          <div class="stat-label">Year B.Tech</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Months Internship</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Achievements</div>
+        </div>
+      </div>
+    </div>
+    <div class="skills-block">
+      <div class="section-label">// Skills & Technologies</div>
+      <br>
+      <div class="skills-title">Frontend</div>
+      <div class="skill-pill-wrap" style="margin-bottom:1.4rem;">
+        <span class="skill-pill">HTML5</span>
+        <span class="skill-pill">CSS3</span>
+        <span class="skill-pill">JavaScript</span>
+        <span class="skill-pill">React</span>
+        <span class="skill-pill">Responsive Design</span>
+      </div>
+      <div class="skills-title">Backend & Database</div>
+      <div class="skill-pill-wrap" style="margin-bottom:1.4rem;">
+        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">MySQL</span>
+        <span class="skill-pill">Node.js</span>
+        <span class="skill-pill">REST APIs</span>
+      </div>
+      <div class="skills-title">Tools & Others</div>
+      <div class="skill-pill-wrap">
+        <span class="skill-pill">Git & GitHub</span>
+        <span class="skill-pill">VS Code</span>
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">AI/ML Basics</span>
+        <span class="skill-pill">Figma</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// My Work</div>
+  <h2 class="section-title">Featured Projects</h2>
+  <div class="divider"></div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-icon">😊</div>
+      <h3>Faciliya</h3>
+      <p>A real-time <strong>facial expression analysis</strong> system that detects and classifies human emotions using computer vision and deep learning. Designed for applications in mental health monitoring, user experience research, and interactive systems.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Computer Vision</span>
+        <span class="project-tag">Deep Learning</span>
+        <span class="project-tag">OpenCV</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-icon">🥗</div>
+      <h3>Calorie Tracker App</h3>
+      <p>A smart <strong>calorie tracking application</strong> that helps users log their daily meals, monitor nutritional intake, and achieve health goals. Features a clean dashboard, food database search, and weekly progress analytics.</p>
+      <div class="project-tags">
+        <span class="project-tag">Web App</span>
+        <span class="project-tag">JavaScript</span>
+        <span class="project-tag">Nutrition API</span>
+        <span class="project-tag">SQL</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-icon">🎉</div>
+      <h3>FestOS</h3>
+      <p>An intelligent <strong>college fest management system</strong> with built-in AI capabilities. Handles event scheduling, participant registration, budgeting, and real-time notifications — streamlining the entire fest lifecycle on one platform.</p>
+      <div class="project-tags">
+        <span class="project-tag">Full Stack</span>
+        <span class="project-tag">AI Built-in</span>
+        <span class="project-tag">React</span>
+        <span class="project-tag">Node.js</span>
+        <span class="project-tag">MySQL</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">// Work Experience</div>
+  <h2 class="section-title">Professional Experience</h2>
+  <div class="divider"></div>
+  <div class="exp-card">
+    <div class="exp-dot">💼</div>
+    <div>
+      <div class="exp-role">Web Development Intern</div>
+      <div class="exp-company">AVL India Pvt. Ltd. · Gurugram</div>
+      <div class="exp-meta">
+        <span>📅 2 Months · Offline Internship</span>
+        <span>📍 Gurugram, Haryana</span>
+        <span>💰 Stipend Provided</span>
+      </div>
+      <ul class="exp-desc">
+        <li>Worked on live web development projects in a professional office environment at AVL India Pvt. Ltd., Gurugram.</li>
+        <li>Contributed to building and maintaining frontend components with clean, responsive UI designs.</li>
+        <li>Collaborated with senior developers, gaining hands-on experience in real-world software workflows.</li>
+        <li>Received a stipend, reflecting the professional and impactful nature of the internship.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">// Recognition</div>
+  <h2 class="section-title">Achievements</h2>
+  <div class="divider"></div>
+  <div class="ach-grid">
+
+    <div class="ach-card">
+      <div class="ach-icon silver">🥈</div>
+      <div>
+        <h4>InnoSkills — Runner Up</h4>
+        <p>Secured Runner Up position at the InnoSkills competition, showcasing innovation, problem-solving, and technical creativity.</p>
+        <span class="ach-year">2025–2026</span>
+      </div>
+    </div>
+
+    <div class="ach-card">
+      <div class="ach-icon silver">🐛</div>
+      <div>
+        <h4>Code Debugger — 2nd Position</h4>
+        <p>Earned 2nd place in the Code Debugger competition, demonstrating strong analytical skills and debugging proficiency under pressure.</p>
+        <span class="ach-year">Academic Year</span>
+      </div>
+    </div>
+
+    <div class="ach-card">
+      <div class="ach-icon sport">🏐</div>
+      <div>
+        <h4>Volleyball — 2nd Position</h4>
+        <p>Won 2nd place in the Inter-College Volleyball Competition, reflecting great teamwork, agility, and sportsmanship.</p>
+        <span class="ach-year">Inter-College</span>
+      </div>
+    </div>
+
+    <div class="ach-card">
+      <div class="ach-icon sport">🏀</div>
+      <div>
+        <h4>Basketball — 2nd Position</h4>
+        <p>Secured 2nd place in the Inter-College Basketball Competition — a testament to dedication, athletic skill, and team spirit.</p>
+        <span class="ach-year">Inter-College</span>
+      </div>
+    </div>
+
+    <div class="ach-card">
+      <div class="ach-icon gold">🛠️</div>
+      <div>
+        <h4>HACKMoR 2026 — Organizer</h4>
+        <p>Played a key organizing role at HACKMoR 2026, managing operations, coordinating teams, and ensuring a seamless hackathon experience for participants.</p>
+        <span class="ach-year">2026</span>
+      </div>
+    </div>
+
+    <div class="ach-card">
+      <div class="ach-icon gold">🇮🇳</div>
+      <div>
+        <h4>SIH — Organizer</h4>
+        <p>Contributed as an organizer for Smart India Hackathon (SIH), one of India's largest national-level hackathons, supporting students and coordinating logistics.</p>
+        <span class="ach-year">Academic Year</span>
+      </div>
+    </div>
+
+    <div class="ach-card">
+      <div class="ach-icon gold">🏛️</div>
+      <div>
+        <h4>IIC Council Member</h4>
+        <p>Active member of the Institution's Innovation Council (IIC), fostering a culture of innovation, entrepreneurship, and startup thinking on campus.</p>
+        <span class="ach-year">MRU</span>
+      </div>
+    </div>
+
+    <div class="ach-card">
+      <div class="ach-icon silver">🏆</div>
+      <div>
+        <h4>Top 10 — CDC TITAN</h4>
+        <p>Ranked in the Top 10 at CDC TITAN, a prestigious competitive development challenge, demonstrating exceptional technical and problem-solving skills.</p>
+        <span class="ach-year">Academic Year</span>
+      </div>
+    </div>
+
+    <div class="ach-card">
+      <div class="ach-icon gold">✍️</div>
+      <div>
+        <h4>Editorial Head</h4>
+        <p>Served as Editorial Head, leading content creation, editorial strategy, and publication efforts for the department's communications and newsletters.</p>
+        <span class="ach-year">2024</span>
+      </div>
+    </div>
+
+    <div class="ach-card">
+      <div class="ach-icon gold">🤖</div>
+      <div>
+        <h4>Grafest 2026 — The Neural Nexus AI Model Challenge</h4>
+        <p>Participated in the Neural Nexus AI Model Challenge at Grafest 2026, competing in AI model building and showcasing machine learning expertise.</p>
+        <span class="ach-year">2026</span>
+      </div>
+    </div>
+
+    <div class="ach-card">
+      <div class="ach-icon sport">🚗</div>
+      <div>
+        <h4>MBA Roadies 2.0 — MRU</h4>
+        <p>Took part in MBA Roadies 2.0 at Manav Rachna University, an exciting inter-department challenge testing resilience, strategy, and competitive spirit.</p>
+        <span class="ach-year">MRU</span>
+      </div>
+    </div>
+
+    <div class="ach-card">
+      <div class="ach-icon silver">🗺️</div>
+      <div>
+        <h4>Treasure Hunt & CTF</h4>
+        <p>Actively participated in Treasure Hunt and Capture The Flag (CTF) competitions, honing logical thinking, teamwork, and cybersecurity problem-solving skills.</p>
+        <span class="ach-year">Academic Year</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// Let's Connect</div>
+  <h2 class="section-title">Get In Touch</h2>
+  <p class="contact-sub">I'm always open to new opportunities, collaborations, and conversations.<br>Feel free to reach out!</p>
+  <div class="contact-links">
+    <a class="contact-link" href="tel:+918810572302">
+      <span>📞</span> +91 88105 72302
+    </a>
+    <a class="contact-link" href="mailto:patidiyanshi@gmail.com">
+      <span>✉️</span> patidiyanshi@gmail.com
+    </a>
+    <a class="contact-link" href="https://www.linkedin.com/in/diyanshi-pati-a2ab00338" target="_blank">
+      <span>💼</span> linkedin.com/in/diyanshi-pati
+    </a>
+    <a class="contact-link" href="https://github.com/diyanshipati" target="_blank">
+      <span>🐙</span> GitHub
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Diyanshi Pati · Manav Rachna University, Faridabad · Crafted with passion</p>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.project-card, .ach-card, .exp-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
